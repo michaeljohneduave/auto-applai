@@ -12,7 +12,7 @@ services:
       - /opt/auto-apply/.env
     environment:
       - NODE_ENV=production
-      - PORT=8080
+      - API_PORT=8080
     volumes:
       - /opt/auto-apply/data:/app/data:rw  # SQLite database and persistent data
       - /opt/auto-apply/assets:/app/assets:rw  # Generated assets and files

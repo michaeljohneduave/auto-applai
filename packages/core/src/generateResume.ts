@@ -182,7 +182,7 @@ export async function generateResume(
 			),
 			temperature: 0.2,
 			// top_p: 0.9,
-			reasoning_effort: "low",
+			// reasoning_effort: "low",
 		});
 
 		if (!resumeResponse.choices[0].message.parsed) {

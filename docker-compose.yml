@@ -1,4 +1,33 @@
 services:
+  api:
+    build:
+      context: .
+      dockerfile: ./packages/api/Dockerfile
+    container_name: auto-apply-api
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - API_PORT=8080
+      - CLERK_SECRET_KEY=${CLERK_SECRET_KEY}
+      - CLERK_PUBLISHABLE_KEY=${CLERK_PUBLISHABLE_KEY}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - PDF_SERVICE_URL=http://pandoc-latex:80
+      - PUPPETEER_SERVICE_URL=http://puppeteer-mcp:80
+    volumes:
+      - ./data:/app/data:rw
+      - ./assets:/app/assets:rw
+    ports:
+      - "8080:8080"
+    depends_on:
+      - pandoc-latex
+      - puppeteer-mcp
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
   pandoc-latex:
     build:
       context: .
@@ -8,6 +37,12 @@ services:
     environment:
       - NODE_ENV=production
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
 
   puppeteer-mcp:
     develop:
@@ -28,3 +63,9 @@ services:
     environment:
       - NODE_ENV=production
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s

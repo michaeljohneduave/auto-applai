@@ -34,7 +34,8 @@ const publicKey = sshConfig.require("publicKey");
 // Project-specific configuration is read from the default namespace (Option A)
 // Only true provider configs remain under the `oci` namespace (e.g., region)
 const ociConfig = new pulumi.Config("oci");
-const compartmentId = ociConfig.require("compartmentId");
+// Using "oci:" throws an error
+const compartmentId = config.require("compartmentId");
 const region = ociConfig.require("region");
 
 // Stack name for resource naming

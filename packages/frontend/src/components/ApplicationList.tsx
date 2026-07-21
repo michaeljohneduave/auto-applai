@@ -380,8 +380,8 @@ export default function ApplicationList() {
 					row.companyInfo?.shortName ?? row.companyInfo?.name ?? "",
 				cell: (info) => {
 					const value = info.getValue<string>();
-					return value ? (
-						<span>{value}</span>
+					return value || info.row.original.sessionStatus === "done" ? (
+						<span>{value || "N/A"}</span>
 					) : (
 						<Skeleton className="h-4 w-24" />
 					);

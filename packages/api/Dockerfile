@@ -10,13 +10,17 @@ RUN apt-get update && apt-get install -y \
     make \
     g++ \
     curl \
+    ca-certificates \
     --no-install-recommends && \
+    update-ca-certificates && \
     rm -rf /var/lib/apt/lists/*
 
 # Install pnpm (standalone) and add to PATH
-RUN curl -fsSL https://get.pnpm.io/install.sh | sh - && \
-    /root/.local/share/pnpm/pnpm --version
+RUN curl -fsSL https://get.pnpm.io/install.sh | sh -
 ENV PATH="/root/.local/share/pnpm:${PATH}"
+
+# Verify pnpm is available
+RUN pnpm --version
 
 # Copy root manifests
 COPY package.json ./
